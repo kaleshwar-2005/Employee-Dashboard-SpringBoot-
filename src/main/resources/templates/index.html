@@ -1,0 +1,93 @@
+<!-- src/main/resources/templates/index.html -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee Dashboard</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th{
+            background-color: lightgray;
+        }
+
+        a{
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .add-btn{
+            padding: 10px 15px;
+            background-color: green;
+            color: white;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>Employee Dashboard</h1>
+
+<br>
+
+<a class="add-btn" th:href="@{/showAddForm}">
+    Add Employee
+</a>
+
+<br><br>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Department</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="employee : ${employees}">
+        <td th:text="${employee.empId}"></td>
+        <td th:text="${employee.name}"></td>
+        <td th:text="${employee.email}"></td>
+        <td th:text="${employee.age}"></td>
+        <td th:text="${employee.gender}"></td>
+        <td th:text="${employee.department}"></td>
+
+        <td>
+
+            <a th:href="@{/showUpdateForm/{id}(id=${employee.empId})}">
+                Edit
+            </a>
+
+            <a th:href="@{/deleteEmployee/{id}(id=${employee.empId})}">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

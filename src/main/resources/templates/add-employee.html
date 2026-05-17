@@ -1,0 +1,57 @@
+<!-- src/main/resources/templates/add-employee.html -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Employee</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        form{
+            width: 400px;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        button{
+            padding: 10px 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Add Employee</h1>
+
+<form th:action="@{/saveEmployee}" th:object="${employee}" method="post">
+
+    <input type="text" th:field="*{name}" placeholder="Enter Name">
+
+    <input type="email" th:field="*{email}" placeholder="Enter Email">
+
+    <input type="number" th:field="*{age}" placeholder="Enter Age">
+
+    <input type="text" th:field="*{gender}" placeholder="Enter Gender">
+
+    <input type="text" th:field="*{department}" placeholder="Enter Department">
+
+    <button type="submit">Save Employee</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/}">
+    Back to Home
+</a>
+
+</body>
+</html>
